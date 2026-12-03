@@ -219,10 +219,8 @@ function createColorSwatch(h, AutoLayout, Rectangle, Text, key, colorHex, displa
 }
 function parseTableRow(line) {
   var trimmed = line.trim();
-  if (trimmed.charAt(0) === "|")
-    trimmed = trimmed.slice(1);
-  if (trimmed.charAt(trimmed.length - 1) === "|")
-    trimmed = trimmed.slice(0, -1);
+  if (trimmed.charAt(0) === "|") trimmed = trimmed.slice(1);
+  if (trimmed.charAt(trimmed.length - 1) === "|") trimmed = trimmed.slice(0, -1);
   var cells = trimmed.split("|");
   var result = [];
   for (var i = 0; i < cells.length; i++) {
@@ -260,14 +258,10 @@ function PerfectMarkdown() {
     setW(WIDTH_CYCLE[nextIdx]);
   }
   function getWidthLabel() {
-    if (w === 400)
-      return "S";
-    if (w === 600)
-      return "M";
-    if (w === 800)
-      return "L";
-    if (w === 1200)
-      return "XL";
+    if (w === 400) return "S";
+    if (w === 600) return "M";
+    if (w === 800) return "L";
+    if (w === 1200) return "XL";
     return w + "";
   }
   usePropertyMenu(
@@ -304,8 +298,7 @@ function PerfectMarkdown() {
           var esc = md.replace(/</g, "&lt;").replace(/>/g, "&gt;");
           figma.showUI('<html><head><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui;padding:16px;height:100vh;display:flex;flex-direction:column;background:#f5f5f5}textarea{flex:1;width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-family:monospace;font-size:13px;resize:none}button{margin-top:12px;padding:10px 20px;background:#0066ff;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px}</style></head><body><textarea id="e">' + esc + `</textarea><button onclick="parent.postMessage({pluginMessage:{t:'s',v:document.getElementById('e').value}},'*')">Save</button></body></html>`, { width: 500, height: 400 });
           figma.ui.onmessage = function(msg) {
-            if (msg.t === "s")
-              setMd(msg.v);
+            if (msg.t === "s") setMd(msg.v);
             figma.closePlugin();
             resolve();
           };
@@ -335,14 +328,14 @@ function PerfectMarkdown() {
         if (hEl.t === "code") {
           hChildren.push(h(Text, { key: "hc" + hi, fontSize: fs - 2, fontFamily: "Source Code Pro", fontWeight: 700, fill: theme.textPrimary }, hEl.x));
         } else if (hEl.t === "link") {
-          hChildren.push(h(Text, { key: "hl" + hi, fontSize: fs, fontWeight: 700, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ function(url) {
+          hChildren.push(h(Text, { key: "hl" + hi, fontSize: fs, fontWeight: 700, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ (function(url) {
             return function() {
               return new Promise(function(resolve) {
                 figma.openExternal(url);
                 resolve();
               });
             };
-          }(hEl.url) }, hEl.x));
+          })(hEl.url) }, hEl.x));
         } else if (hEl.t === "color") {
           hChildren.push(createColorSwatch(h, AutoLayout, Rectangle, Text, "hcol" + hi, hEl.color, hEl.x, theme, fs));
         } else {
@@ -365,14 +358,14 @@ function PerfectMarkdown() {
               fontSize: 14,
               fill: theme.link,
               textDecoration: "underline",
-              onClick: /* @__PURE__ */ function(url) {
+              onClick: /* @__PURE__ */ (function(url) {
                 return function() {
                   return new Promise(function(resolve) {
                     figma.openExternal(url);
                     resolve();
                   });
                 };
-              }(el.url)
+              })(el.url)
             }, el.x)
           );
         } else if (el.t === "bold") {
@@ -422,14 +415,14 @@ function PerfectMarkdown() {
         } else if (liEl.t === "code") {
           liChildren.push(h(Text, { key: "lic" + li, fontSize: 13, fontFamily: "Source Code Pro", fill: theme.textSecondary }, liEl.x));
         } else if (liEl.t === "link") {
-          liChildren.push(h(Text, { key: "lil" + li, fontSize: 14, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ function(url) {
+          liChildren.push(h(Text, { key: "lil" + li, fontSize: 14, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ (function(url) {
             return function() {
               return new Promise(function(resolve) {
                 figma.openExternal(url);
                 resolve();
               });
             };
-          }(liEl.url) }, liEl.x));
+          })(liEl.url) }, liEl.x));
         } else if (liEl.t === "strike") {
           liChildren.push(h(Text, { key: "lis" + li, fontSize: 14, textDecoration: "strikethrough", fill: theme.textMuted }, liEl.x));
         } else if (liEl.t === "color") {
@@ -462,14 +455,14 @@ function PerfectMarkdown() {
         } else if (olEl.t === "code") {
           olChildren.push(h(Text, { key: "olc" + oli, fontSize: 13, fontFamily: "Source Code Pro", fill: theme.textSecondary }, olEl.x));
         } else if (olEl.t === "link") {
-          olChildren.push(h(Text, { key: "oll" + oli, fontSize: 14, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ function(url) {
+          olChildren.push(h(Text, { key: "oll" + oli, fontSize: 14, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ (function(url) {
             return function() {
               return new Promise(function(resolve) {
                 figma.openExternal(url);
                 resolve();
               });
             };
-          }(olEl.url) }, olEl.x));
+          })(olEl.url) }, olEl.x));
         } else if (olEl.t === "strike") {
           olChildren.push(h(Text, { key: "ols" + oli, fontSize: 14, textDecoration: "strikethrough", fill: theme.textMuted }, olEl.x));
         } else if (olEl.t === "color") {
@@ -517,14 +510,14 @@ function PerfectMarkdown() {
         } else if (cbEl.t === "code") {
           cbChildren.push(h(Text, { key: "cbc" + cbi, fontSize: 13, fontFamily: "Source Code Pro", fill: cbTextFill, textDecoration: cbTextDeco }, cbEl.x));
         } else if (cbEl.t === "link") {
-          cbChildren.push(h(Text, { key: "cbl" + cbi, fontSize: 14, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ function(url) {
+          cbChildren.push(h(Text, { key: "cbl" + cbi, fontSize: 14, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ (function(url) {
             return function() {
               return new Promise(function(resolve) {
                 figma.openExternal(url);
                 resolve();
               });
             };
-          }(cbEl.url) }, cbEl.x));
+          })(cbEl.url) }, cbEl.x));
         } else if (cbEl.t === "color") {
           cbChildren.push(createColorSwatch(h, AutoLayout, Rectangle, Text, "cbcol" + cbi, cbEl.color, cbEl.x, theme, 14));
         } else {
@@ -616,20 +609,17 @@ function PerfectMarkdown() {
           var thKey = thi + "-" + thj;
           if (thEl.t === "bold") {
             var thbP = { key: "thb" + thKey, fontSize: 14, fontWeight: 700, fill: theme.textPrimary };
-            if (thSingle)
-              thbP.width = "fill-parent";
+            if (thSingle) thbP.width = "fill-parent";
             thChildren.push(h(Text, thbP, thEl.x));
           } else if (thEl.t === "code") {
             var thcP = { key: "thc" + thKey, fontSize: 13, fontFamily: "Source Code Pro", fontWeight: 600, fill: theme.textPrimary };
-            if (thSingle)
-              thcP.width = "fill-parent";
+            if (thSingle) thcP.width = "fill-parent";
             thChildren.push(h(Text, thcP, thEl.x));
           } else if (thEl.t === "color") {
             thChildren.push(createColorSwatch(h, AutoLayout, Rectangle, Text, "thcol" + thKey, thEl.color, thEl.x, theme, 14));
           } else {
             var thtP = { key: "tht" + thKey, fontSize: 14, fontWeight: 600, fill: theme.textPrimary };
-            if (thSingle)
-              thtP.width = "fill-parent";
+            if (thSingle) thtP.width = "fill-parent";
             thChildren.push(h(Text, thtP, thEl.x));
           }
         }
@@ -664,42 +654,36 @@ function PerfectMarkdown() {
             var tdKey = ri + "-" + tci + "-" + tdj;
             if (tdEl.t === "bold") {
               var tdbP = { key: "tdb" + tdKey, fontSize: 14, fontWeight: 700, fill: theme.textSecondary };
-              if (tdSingle)
-                tdbP.width = "fill-parent";
+              if (tdSingle) tdbP.width = "fill-parent";
               tdChildren.push(h(Text, tdbP, tdEl.x));
             } else if (tdEl.t === "italic") {
               var tdiP = { key: "tdi" + tdKey, fontSize: 14, italic: true, fill: theme.textSecondary };
-              if (tdSingle)
-                tdiP.width = "fill-parent";
+              if (tdSingle) tdiP.width = "fill-parent";
               tdChildren.push(h(Text, tdiP, tdEl.x));
             } else if (tdEl.t === "code") {
               var tdcP = { key: "tdc" + tdKey, fontSize: 13, fontFamily: "Source Code Pro", fill: theme.textSecondary };
-              if (tdSingle)
-                tdcP.width = "fill-parent";
+              if (tdSingle) tdcP.width = "fill-parent";
               tdChildren.push(h(Text, tdcP, tdEl.x));
             } else if (tdEl.t === "link") {
-              var tdlP = { key: "tdl" + tdKey, fontSize: 14, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ function(url) {
+              var tdlP = { key: "tdl" + tdKey, fontSize: 14, fill: theme.link, textDecoration: "underline", onClick: /* @__PURE__ */ (function(url) {
                 return function() {
                   return new Promise(function(resolve) {
                     figma.openExternal(url);
                     resolve();
                   });
                 };
-              }(tdEl.url) };
-              if (tdSingle)
-                tdlP.width = "fill-parent";
+              })(tdEl.url) };
+              if (tdSingle) tdlP.width = "fill-parent";
               tdChildren.push(h(Text, tdlP, tdEl.x));
             } else if (tdEl.t === "strike") {
               var tdsP = { key: "tds" + tdKey, fontSize: 14, textDecoration: "strikethrough", fill: theme.textMuted };
-              if (tdSingle)
-                tdsP.width = "fill-parent";
+              if (tdSingle) tdsP.width = "fill-parent";
               tdChildren.push(h(Text, tdsP, tdEl.x));
             } else if (tdEl.t === "color") {
               tdChildren.push(createColorSwatch(h, AutoLayout, Rectangle, Text, "tdcol" + tdKey, tdEl.color, tdEl.x, theme, 14));
             } else {
               var tdtP = { key: "tdt" + tdKey, fontSize: 14, fill: theme.textSecondary };
-              if (tdSingle)
-                tdtP.width = "fill-parent";
+              if (tdSingle) tdtP.width = "fill-parent";
               tdChildren.push(h(Text, tdtP, tdEl.x));
             }
           }
@@ -777,8 +761,7 @@ function PerfectMarkdown() {
               var esc = md.replace(/</g, "&lt;").replace(/>/g, "&gt;");
               figma.showUI('<html><head><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui;padding:16px;height:100vh;display:flex;flex-direction:column;background:#f5f5f5}textarea{flex:1;width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-family:monospace;font-size:13px;resize:none}button{margin-top:12px;padding:10px 20px;background:#0066ff;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px}</style></head><body><textarea id="e">' + esc + `</textarea><button onclick="parent.postMessage({pluginMessage:{t:'s',v:document.getElementById('e').value}},'*')">Save</button></body></html>`, { width: 500, height: 400 });
               figma.ui.onmessage = function(msg) {
-                if (msg.t === "s")
-                  setMd(msg.v);
+                if (msg.t === "s") setMd(msg.v);
                 figma.closePlugin();
                 resolve();
               };
